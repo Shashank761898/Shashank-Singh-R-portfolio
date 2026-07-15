@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-theme: #F8FAFC;
+  --card-theme: #FFFFFF;
+  --primary-theme: #2563EB;
+  --secondary-theme: #06B6D4;
+  --accent-theme: #7C3AED;
+  --pink-theme: #EC4899;
+  --text-theme: #111827;
+  --border-theme: rgba(17, 24, 39, 0.08);
+  --shadow-theme: 0 10px 30px -3px rgba(17, 24, 39, 0.06), 0 4px 15px -2px rgba(17, 24, 39, 0.04);
+  --glass-bg: rgba(255, 255, 255, 0.7);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.dark {
+  --bg-theme: #0F172A;
+  --card-theme: #1E293B;
+  --primary-theme: #3B82F6;
+  --secondary-theme: #06B6D4;
+  --accent-theme: #8B5CF6;
+  --pink-theme: #EC4899;
+  --text-theme: #F8FAFC;
+  --border-theme: rgba(248, 250, 252, 0.09);
+  --shadow-theme: 0 10px 30px -3px rgba(0, 0, 0, 0.3), 0 4px 15px -2px rgba(0, 0, 0, 0.25);
+  --glass-bg: rgba(30, 41, 59, 0.7);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-bg-theme: var(--bg-theme);
+  --color-card-theme: var(--card-theme);
+  --color-primary-theme: var(--primary-theme);
+  --color-secondary-theme: var(--secondary-theme);
+  --color-accent-theme: var(--accent-theme);
+  --color-pink-theme: var(--pink-theme);
+  --color-text-theme: var(--text-theme);
+  --color-border-theme: var(--border-theme);
+  --color-glass-bg: var(--glass-bg);
+  --shadow-theme-glow: var(--shadow-theme);
+  
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float-delayed 8s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 3s infinite alternate;
+  --animate-terminal-blink: terminal-blink 1s infinite;
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-spin-slow: spin 15s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-1deg); }
+}
+
+@keyframes glow-pulse {
+  0% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.2), 0 0 20px rgba(139, 92, 246, 0.1); }
+  100% { box-shadow: 0 0 25px rgba(59, 130, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.3); }
+}
+
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-theme);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-theme), var(--accent-theme));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-theme);
+}
+
+/* Base Body Styles */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-theme);
+  color: var(--text-theme);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Disable text selection globally on specific elements */
+h1, h2, h3, h4, h5, h6, nav, button, a, img, svg, .select-none {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Neon Glow Utilities */
+.neon-border {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+html.dark .neon-border {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.neon-text-glow {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.3), 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+/* Soft grid effect */
+.cyber-grid {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(59, 130, 246, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.02) 1px, transparent 1px);
+  position: relative;
+}
+
+.cyber-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 30%, var(--bg-theme) 95%);
+  pointer-events: none;
+}
+
+/* Custom 3D Tilt perspective */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
 }
